@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import HttpUrl
 
@@ -15,10 +14,10 @@ class UserProfileImage(UnsplashModel):
 class UserSocial(UnsplashModel):
     """Social handles mirrored alongside the top-level user fields."""
 
-    instagram_username: Optional[str] = None
-    portfolio_url: Optional[HttpUrl] = None
-    twitter_username: Optional[str] = None
-    paypal_email: Optional[str] = None
+    instagram_username: str | None = None
+    portfolio_url: HttpUrl | None = None
+    twitter_username: str | None = None
+    paypal_email: str | None = None
 
 
 class UserLinks(Links):
@@ -31,11 +30,11 @@ class UserLinks(Links):
     ``html`` and ``photos``.
     """
 
-    photos: Optional[HttpUrl] = None
-    likes: Optional[HttpUrl] = None
-    portfolio: Optional[HttpUrl] = None
-    following: Optional[HttpUrl] = None
-    followers: Optional[HttpUrl] = None
+    photos: HttpUrl | None = None
+    likes: HttpUrl | None = None
+    portfolio: HttpUrl | None = None
+    following: HttpUrl | None = None
+    followers: HttpUrl | None = None
 
 
 class User(UnsplashModel):
@@ -50,27 +49,27 @@ class User(UnsplashModel):
 
     id: str
     username: str
-    name: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    instagram_username: Optional[str] = None
-    twitter_username: Optional[str] = None
-    portfolio_url: Optional[HttpUrl] = None
-    bio: Optional[str] = None
-    location: Optional[str] = None
-    total_likes: Optional[int] = None
-    total_photos: Optional[int] = None
-    total_collections: Optional[int] = None
-    profile_image: Optional[UserProfileImage] = None
-    links: Optional[UserLinks] = None
-    updated_at: Optional[datetime] = None
-    accepted_tos: Optional[bool] = None
-    for_hire: Optional[bool] = None
-    social: Optional[UserSocial] = None
-    total_free_photos: Optional[int] = None
-    total_promoted_photos: Optional[int] = None
-    total_illustrations: Optional[int] = None
-    total_free_illustrations: Optional[int] = None
-    total_promoted_illustrations: Optional[int] = None
+    name: str | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    instagram_username: str | None = None
+    twitter_username: str | None = None
+    portfolio_url: HttpUrl | None = None
+    bio: str | None = None
+    location: str | None = None
+    total_likes: int | None = None
+    total_photos: int | None = None
+    total_collections: int | None = None
+    profile_image: UserProfileImage | None = None
+    links: UserLinks | None = None
+    updated_at: datetime | None = None
+    accepted_tos: bool | None = None
+    for_hire: bool | None = None
+    social: UserSocial | None = None
+    total_free_photos: int | None = None
+    total_promoted_photos: int | None = None
+    total_illustrations: int | None = None
+    total_free_illustrations: int | None = None
+    total_promoted_illustrations: int | None = None
     # Only present on a topic's top_contributors_last_30_days entries.
-    approved_submissions: Optional[int] = None
+    approved_submissions: int | None = None

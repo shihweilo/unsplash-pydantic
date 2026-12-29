@@ -1,5 +1,5 @@
 import builtins
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from ..models import Collection, Photo
 
@@ -30,7 +30,7 @@ class CollectionsResource:
         collection_id: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
     ) -> builtins.list[Photo]:
         """Get photos from a collection."""
         params: dict[str, Any] = {"page": page, "per_page": per_page}
@@ -71,7 +71,7 @@ class AsyncCollectionsResource:
         collection_id: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
     ) -> builtins.list[Photo]:
         """Get photos from a collection."""
         params: dict[str, Any] = {"page": page, "per_page": per_page}

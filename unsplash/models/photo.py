@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any
 
 from pydantic import Field, HttpUrl
 
@@ -13,41 +13,41 @@ class PhotoUrls(UnsplashModel):
     regular: HttpUrl
     small: HttpUrl
     thumb: HttpUrl
-    small_s3: Optional[HttpUrl] = None
+    small_s3: HttpUrl | None = None
 
 
 class PhotoLinks(Links):
-    download: Optional[HttpUrl] = None
-    download_location: Optional[HttpUrl] = None
+    download: HttpUrl | None = None
+    download_location: HttpUrl | None = None
 
 
 class Exif(UnsplashModel):
-    make: Optional[str] = None
-    model: Optional[str] = None
-    name: Optional[str] = None
-    exposure_time: Optional[str] = None
-    aperture: Optional[str] = None
-    focal_length: Optional[str] = None
-    iso: Optional[int] = None
+    make: str | None = None
+    model: str | None = None
+    name: str | None = None
+    exposure_time: str | None = None
+    aperture: str | None = None
+    focal_length: str | None = None
+    iso: int | None = None
 
 
 class LocationPosition(UnsplashModel):
-    latitude: Optional[float] = None
-    longitude: Optional[float] = None
+    latitude: float | None = None
+    longitude: float | None = None
 
 
 class Location(UnsplashModel):
-    name: Optional[str] = None
-    city: Optional[str] = None
-    country: Optional[str] = None
-    position: Optional[LocationPosition] = None
+    name: str | None = None
+    city: str | None = None
+    country: str | None = None
+    position: LocationPosition | None = None
 
 
 class TopicSubmission(UnsplashModel):
     """Status of a photo's submission to a topic."""
 
-    status: Optional[str] = None
-    approved_on: Optional[datetime] = None
+    status: str | None = None
+    approved_on: datetime | None = None
 
 
 class Photo(UnsplashModel):
@@ -61,31 +61,31 @@ class Photo(UnsplashModel):
     """
 
     id: str
-    slug: Optional[str] = None
+    slug: str | None = None
     alternative_slugs: dict[str, str] = Field(default_factory=dict)
-    asset_type: Optional[str] = None
+    asset_type: str | None = None
     created_at: datetime
-    promoted_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    promoted_at: datetime | None = None
+    updated_at: datetime | None = None
     width: int
     height: int
-    color: Optional[str] = None
-    blur_hash: Optional[str] = None
-    description: Optional[str] = None
-    alt_description: Optional[str] = None
-    short_description: Optional[str] = None
+    color: str | None = None
+    blur_hash: str | None = None
+    description: str | None = None
+    alt_description: str | None = None
+    short_description: str | None = None
     urls: PhotoUrls
     links: PhotoLinks
-    likes: Optional[int] = None
+    likes: int | None = None
     liked_by_user: bool = False
     user: User
     current_user_collections: list[dict[str, Any]] = Field(default_factory=list)
-    sponsorship: Optional[dict[str, Any]] = None
-    exif: Optional[Exif] = None
-    location: Optional[Location] = None
-    views: Optional[int] = None
-    downloads: Optional[int] = None
+    sponsorship: dict[str, Any] | None = None
+    exif: Exif | None = None
+    location: Location | None = None
+    views: int | None = None
+    downloads: int | None = None
     topics: list[dict[str, Any]] = Field(default_factory=list)
     topic_submissions: dict[str, TopicSubmission] = Field(default_factory=dict)
     breadcrumbs: list[dict[str, Any]] = Field(default_factory=list)
-    bookmarked: Optional[bool] = None
+    bookmarked: bool | None = None

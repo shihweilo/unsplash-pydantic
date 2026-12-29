@@ -1,5 +1,5 @@
 import builtins
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from ..models import Photo, Topic
 
@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 
 def _list_params(
-    ids: Optional[list[str]],
+    ids: list[str] | None,
     page: int,
     per_page: int,
     order_by: str,
@@ -26,7 +26,7 @@ def _list_params(
 def _photos_params(
     page: int,
     per_page: int,
-    orientation: Optional[str],
+    orientation: str | None,
     order_by: str,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {
@@ -47,7 +47,7 @@ class TopicsResource:
 
     def list(
         self,
-        ids: Optional[list[str]] = None,
+        ids: list[str] | None = None,
         page: int = 1,
         per_page: int = 10,
         order_by: str = "position",
@@ -74,7 +74,7 @@ class TopicsResource:
         id_or_slug: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
         order_by: str = "latest",
     ) -> builtins.list[Photo]:
         """
@@ -99,7 +99,7 @@ class AsyncTopicsResource:
 
     async def list(
         self,
-        ids: Optional[list[str]] = None,
+        ids: list[str] | None = None,
         page: int = 1,
         per_page: int = 10,
         order_by: str = "position",
@@ -126,7 +126,7 @@ class AsyncTopicsResource:
         id_or_slug: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
         order_by: str = "latest",
     ) -> builtins.list[Photo]:
         """

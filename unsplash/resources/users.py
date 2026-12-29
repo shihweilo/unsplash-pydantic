@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from ..models import Collection, Photo, User, UserStatistics
 
@@ -31,7 +31,7 @@ class UsersResource:
         stats: bool = False,
         resolution: str = "days",
         quantity: int = 30,
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
     ) -> list[Photo]:
         """Get a user's photos."""
         params: dict[str, Any] = {
@@ -57,7 +57,7 @@ class UsersResource:
         page: int = 1,
         per_page: int = 10,
         order_by: str = "latest",
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
     ) -> list[Photo]:
         """Get a user's liked photos."""
         params: dict[str, Any] = {
@@ -123,7 +123,7 @@ class AsyncUsersResource:
         stats: bool = False,
         resolution: str = "days",
         quantity: int = 30,
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
     ) -> list[Photo]:
         """Get a user's photos."""
         params: dict[str, Any] = {
@@ -149,7 +149,7 @@ class AsyncUsersResource:
         page: int = 1,
         per_page: int = 10,
         order_by: str = "latest",
-        orientation: Optional[str] = None,
+        orientation: str | None = None,
     ) -> list[Photo]:
         """Get a user's liked photos."""
         params: dict[str, Any] = {

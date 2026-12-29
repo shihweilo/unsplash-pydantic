@@ -1,4 +1,4 @@
-from typing import Generic, Optional, TypeVar
+from typing import Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, HttpUrl
 
@@ -34,5 +34,5 @@ class Links(BaseModel):
 
     self: HttpUrl
     html: HttpUrl
-    download: Optional[HttpUrl] = None
-    download_location: Optional[HttpUrl] = None
+    download: HttpUrl | None = None
+    download_location: HttpUrl | None = None
