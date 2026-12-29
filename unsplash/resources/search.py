@@ -1,12 +1,14 @@
-from typing import Optional, TYPE_CHECKING, Dict, Any
-from ..models import SearchResults, SearchUsersResults, SearchCollectionsResults
+from typing import TYPE_CHECKING, Any
+
+from ..models import SearchCollectionsResults, SearchResults, SearchUsersResults
 
 if TYPE_CHECKING:
-    from .._client_base import HTTPClient, AsyncHTTPClient
+    from .._client_base import AsyncHTTPClient, HTTPClient
+
 
 class SearchResource:
     """Handle search endpoints."""
-    
+
     def __init__(self, client: "HTTPClient"):
         self._client = client
 
@@ -15,61 +17,51 @@ class SearchResource:
         query: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
-        color: Optional[str] = None,
-        order_by: Optional[str] = None,
-        collections: Optional[str] = None,
-        content_filter: Optional[str] = None
+        orientation: str | None = None,
+        color: str | None = None,
+        order_by: str | None = None,
+        collections: str | None = None,
+        content_filter: str | None = None,
+        lang: str | None = None,
     ) -> SearchResults:
         """Search photos."""
-        params: Dict[str, Any] = {
-            "query": query,
-            "page": page,
-            "per_page": per_page
-        }
-        if orientation: params["orientation"] = orientation
-        if color: params["color"] = color
-        if order_by: params["order_by"] = order_by
-        if collections: params["collections"] = collections
-        if content_filter: params["content_filter"] = content_filter
+        params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
+        if orientation:
+            params["orientation"] = orientation
+        if color:
+            params["color"] = color
+        if order_by:
+            params["order_by"] = order_by
+        if collections:
+            params["collections"] = collections
+        if content_filter:
+            params["content_filter"] = content_filter
+        if lang:
+            params["lang"] = lang
 
         response = self._client.request("GET", "/search/photos", params=params)
         return SearchResults.model_validate(response.json())
 
     def users(
-        self,
-        query: str,
-        page: int = 1,
-        per_page: int = 10
+        self, query: str, page: int = 1, per_page: int = 10
     ) -> SearchUsersResults:
         """Search users."""
-        params: Dict[str, Any] = {
-            "query": query,
-            "page": page,
-            "per_page": per_page
-        }
+        params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
         response = self._client.request("GET", "/search/users", params=params)
         return SearchUsersResults.model_validate(response.json())
 
     def collections(
-        self,
-        query: str,
-        page: int = 1,
-        per_page: int = 10
+        self, query: str, page: int = 1, per_page: int = 10
     ) -> SearchCollectionsResults:
         """Search collections."""
-        params: Dict[str, Any] = {
-            "query": query,
-            "page": page,
-            "per_page": per_page
-        }
+        params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
         response = self._client.request("GET", "/search/collections", params=params)
         return SearchCollectionsResults.model_validate(response.json())
 
 
 class AsyncSearchResource:
     """Async handle search endpoints."""
-    
+
     def __init__(self, client: "AsyncHTTPClient"):
         self._client = client
 
@@ -78,53 +70,45 @@ class AsyncSearchResource:
         query: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
-        color: Optional[str] = None,
-        order_by: Optional[str] = None,
-        collections: Optional[str] = None,
-        content_filter: Optional[str] = None
+        orientation: str | None = None,
+        color: str | None = None,
+        order_by: str | None = None,
+        collections: str | None = None,
+        content_filter: str | None = None,
+        lang: str | None = None,
     ) -> SearchResults:
         """Search photos."""
-        params: Dict[str, Any] = {
-            "query": query,
-            "page": page,
-            "per_page": per_page
-        }
-        if orientation: params["orientation"] = orientation
-        if color: params["color"] = color
-        if order_by: params["order_by"] = order_by
-        if collections: params["collections"] = collections
-        if content_filter: params["content_filter"] = content_filter
+        params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
+        if orientation:
+            params["orientation"] = orientation
+        if color:
+            params["color"] = color
+        if order_by:
+            params["order_by"] = order_by
+        if collections:
+            params["collections"] = collections
+        if content_filter:
+            params["content_filter"] = content_filter
+        if lang:
+            params["lang"] = lang
 
         response = await self._client.request("GET", "/search/photos", params=params)
         return SearchResults.model_validate(response.json())
 
     async def users(
-        self,
-        query: str,
-        page: int = 1,
-        per_page: int = 10
+        self, query: str, page: int = 1, per_page: int = 10
     ) -> SearchUsersResults:
         """Search users."""
-        params: Dict[str, Any] = {
-            "query": query,
-            "page": page,
-            "per_page": per_page
-        }
+        params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
         response = await self._client.request("GET", "/search/users", params=params)
         return SearchUsersResults.model_validate(response.json())
 
     async def collections(
-        self,
-        query: str,
-        page: int = 1,
-        per_page: int = 10
+        self, query: str, page: int = 1, per_page: int = 10
     ) -> SearchCollectionsResults:
         """Search collections."""
-        params: Dict[str, Any] = {
-            "query": query,
-            "page": page,
-            "per_page": per_page
-        }
-        response = await self._client.request("GET", "/search/collections", params=params)
+        params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
+        response = await self._client.request(
+            "GET", "/search/collections", params=params
+        )
         return SearchCollectionsResults.model_validate(response.json())

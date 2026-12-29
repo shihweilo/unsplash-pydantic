@@ -24,7 +24,7 @@ If applicable, copy-paste the full traceback or add screenshots.
 
 **Environment (please complete the following information):**
  - OS: [e.g. macOS, Windows]
- - Python Version [e.g. 3.10]
+ - Python Version [e.g. 3.12]
  - SDK Version [e.g. 0.1.0]
 
 **Additional context**
