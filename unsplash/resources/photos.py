@@ -1,5 +1,5 @@
 import builtins
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import TYPE_CHECKING, Any
 
 from ..models import Photo, PhotoStatistics
 
@@ -31,14 +31,14 @@ class PhotosResource:
 
     def random(
         self,
-        query: Optional[str] = None,
-        orientation: Optional[str] = None,
-        collections: Optional[builtins.list[str]] = None,
-        topics: Optional[builtins.list[str]] = None,
-        username: Optional[str] = None,
-        count: Optional[int] = None,
-        content_filter: Optional[str] = None,
-    ) -> Union[Photo, builtins.list[Photo]]:
+        query: str | None = None,
+        orientation: str | None = None,
+        collections: builtins.list[str] | None = None,
+        topics: builtins.list[str] | None = None,
+        username: str | None = None,
+        count: int | None = None,
+        content_filter: str | None = None,
+    ) -> Photo | builtins.list[Photo]:
         """Get random photo(s)."""
         params: dict[str, Any] = {}
         if query:
@@ -117,14 +117,14 @@ class AsyncPhotosResource:
 
     async def random(
         self,
-        query: Optional[str] = None,
-        orientation: Optional[str] = None,
-        collections: Optional[builtins.list[str]] = None,
-        topics: Optional[builtins.list[str]] = None,
-        username: Optional[str] = None,
-        count: Optional[int] = None,
-        content_filter: Optional[str] = None,
-    ) -> Union[Photo, builtins.list[Photo]]:
+        query: str | None = None,
+        orientation: str | None = None,
+        collections: builtins.list[str] | None = None,
+        topics: builtins.list[str] | None = None,
+        username: str | None = None,
+        count: int | None = None,
+        content_filter: str | None = None,
+    ) -> Photo | builtins.list[Photo]:
         """Get random photo(s)."""
         params: dict[str, Any] = {}
         if query:

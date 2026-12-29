@@ -1,5 +1,4 @@
 import datetime
-from typing import Optional
 
 from ._base import UnsplashModel
 
@@ -7,70 +6,70 @@ from ._base import UnsplashModel
 class HistoricalValue(UnsplashModel):
     """A single point in a historical statistics series."""
 
-    date: Optional[datetime.date] = None
-    value: Optional[int] = None
+    date: datetime.date | None = None
+    value: int | None = None
 
 
 class HistoricalData(UnsplashModel):
     """The historical breakdown attached to a statistic."""
 
-    change: Optional[int] = None
-    average: Optional[int] = None
-    resolution: Optional[str] = None
-    quantity: Optional[int] = None
+    change: int | None = None
+    average: int | None = None
+    resolution: str | None = None
+    quantity: int | None = None
     values: list[HistoricalValue] = []
 
 
 class Statistic(UnsplashModel):
     """A single counter with its historical series."""
 
-    total: Optional[int] = None
-    historical: Optional[HistoricalData] = None
+    total: int | None = None
+    historical: HistoricalData | None = None
 
 
 class PhotoStatistics(UnsplashModel):
     """Statistics for a single photo."""
 
-    id: Optional[str] = None
-    slug: Optional[str] = None
-    downloads: Optional[Statistic] = None
-    views: Optional[Statistic] = None
+    id: str | None = None
+    slug: str | None = None
+    downloads: Statistic | None = None
+    views: Statistic | None = None
 
 
 class UserStatistics(UnsplashModel):
     """Statistics for a single user."""
 
-    id: Optional[str] = None
-    username: Optional[str] = None
-    downloads: Optional[Statistic] = None
-    views: Optional[Statistic] = None
+    id: str | None = None
+    username: str | None = None
+    downloads: Statistic | None = None
+    views: Statistic | None = None
 
 
 class TotalStats(UnsplashModel):
     """Platform-wide totals from ``GET /stats/total``."""
 
-    total_photos: Optional[int] = None
-    photo_downloads: Optional[int] = None
-    photos: Optional[int] = None
-    downloads: Optional[int] = None
-    views: Optional[int] = None
-    photographers: Optional[int] = None
-    pixels: Optional[int] = None
-    downloads_per_second: Optional[int] = None
-    views_per_second: Optional[int] = None
-    developers: Optional[int] = None
-    applications: Optional[int] = None
-    requests: Optional[int] = None
+    total_photos: int | None = None
+    photo_downloads: int | None = None
+    photos: int | None = None
+    downloads: int | None = None
+    views: int | None = None
+    photographers: int | None = None
+    pixels: int | None = None
+    downloads_per_second: int | None = None
+    views_per_second: int | None = None
+    developers: int | None = None
+    applications: int | None = None
+    requests: int | None = None
 
 
 class MonthStats(UnsplashModel):
     """Trailing-month totals from ``GET /stats/month``."""
 
-    downloads: Optional[int] = None
-    views: Optional[int] = None
-    new_photos: Optional[int] = None
-    new_photographers: Optional[int] = None
-    new_pixels: Optional[int] = None
-    new_developers: Optional[int] = None
-    new_applications: Optional[int] = None
-    new_requests: Optional[int] = None
+    downloads: int | None = None
+    views: int | None = None
+    new_photos: int | None = None
+    new_photographers: int | None = None
+    new_pixels: int | None = None
+    new_developers: int | None = None
+    new_applications: int | None = None
+    new_requests: int | None = None

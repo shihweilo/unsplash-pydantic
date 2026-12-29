@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any
 
 
 class UnsplashError(Exception):
@@ -7,8 +7,8 @@ class UnsplashError(Exception):
     def __init__(
         self,
         message: str,
-        http_status: Optional[int] = None,
-        http_body: Optional[str] = None,
+        http_status: int | None = None,
+        http_body: str | None = None,
     ):
         super().__init__(message)
         self.message = message
@@ -28,8 +28,8 @@ class RateLimitError(UnsplashError):
     def __init__(
         self,
         message: str,
-        limit: Optional[int] = None,
-        remaining: Optional[int] = None,
+        limit: int | None = None,
+        remaining: int | None = None,
         **kwargs: Any,
     ):
         super().__init__(message, **kwargs)

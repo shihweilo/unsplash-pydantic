@@ -1,7 +1,7 @@
 import asyncio
 import email.utils
 import time
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 
@@ -26,7 +26,7 @@ MAX_BACKOFF = 30.0
 MAX_RETRY_AFTER = 60.0
 
 
-def _parse_retry_after(value: Optional[str]) -> Optional[float]:
+def _parse_retry_after(value: str | None) -> float | None:
     """Parse a Retry-After header (delay-seconds or HTTP-date) into seconds."""
     if not value:
         return None
@@ -49,7 +49,7 @@ def _backoff_delay(attempt: int) -> float:
     return min(BACKOFF_FACTOR * float(2**attempt), MAX_BACKOFF)
 
 
-def _retry_delay(response: httpx.Response, attempt: int) -> Optional[float]:
+def _retry_delay(response: httpx.Response, attempt: int) -> float | None:
     """
     Seconds to wait before retrying this response, or None to not retry.
 

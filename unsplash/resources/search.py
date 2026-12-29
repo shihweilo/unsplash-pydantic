@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from ..models import SearchCollectionsResults, SearchResults, SearchUsersResults
 
@@ -17,12 +17,12 @@ class SearchResource:
         query: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
-        color: Optional[str] = None,
-        order_by: Optional[str] = None,
-        collections: Optional[str] = None,
-        content_filter: Optional[str] = None,
-        lang: Optional[str] = None,
+        orientation: str | None = None,
+        color: str | None = None,
+        order_by: str | None = None,
+        collections: str | None = None,
+        content_filter: str | None = None,
+        lang: str | None = None,
     ) -> SearchResults:
         """Search photos."""
         params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
@@ -70,12 +70,12 @@ class AsyncSearchResource:
         query: str,
         page: int = 1,
         per_page: int = 10,
-        orientation: Optional[str] = None,
-        color: Optional[str] = None,
-        order_by: Optional[str] = None,
-        collections: Optional[str] = None,
-        content_filter: Optional[str] = None,
-        lang: Optional[str] = None,
+        orientation: str | None = None,
+        color: str | None = None,
+        order_by: str | None = None,
+        collections: str | None = None,
+        content_filter: str | None = None,
+        lang: str | None = None,
     ) -> SearchResults:
         """Search photos."""
         params: dict[str, Any] = {"query": query, "page": page, "per_page": per_page}
