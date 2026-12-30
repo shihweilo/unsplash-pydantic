@@ -33,7 +33,7 @@ keywords = ["unsplash", "api", "pydantic", "photos", "images", "sdk", "async", "
 
 [tool.poetry.dependencies]
 python = "^3.11"
-httpx = "^0.28.1"
+httpx = ">=0.28.1,<0.30.0"
 pydantic = "^2.6.0"
 
 [tool.poetry.group.dev.dependencies]
